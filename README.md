@@ -2,6 +2,11 @@
 # High Performance Conjugate Gradient Benchmark (HPCG) #
 ########################################################
 
+This Arm branch imports the official HPCG 3.1 reference implementation and
+adds library acceleration. Select either ArmPL or the perf-libs-sparse plus
+perf-libs-linalg pair when configuring with CMake. MPI is disabled and OpenMP
+is enabled by default. See [CMAKE.md](CMAKE.md) for build and run commands.
+
 Jack Dongarra and Michael Heroux and Piotr Luszczek
 
 Revision: 3.1
@@ -39,7 +44,7 @@ compliant with MPI version 1.1 is sufficient.
 
 ## Installation ##
 
-See the file `INSTALL` in this directory.
+See [CMAKE.md](CMAKE.md) for this branch's library build options.
 
 ## Valid Runs ##
 

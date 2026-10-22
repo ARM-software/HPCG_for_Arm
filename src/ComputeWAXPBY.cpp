@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright 2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
+// SPDX-License-Identifier: Apache-2.0
 
 //@HEADER
 // ***************************************************
@@ -19,30 +21,19 @@
  */
 
 #include "ComputeWAXPBY.hpp"
-#include "ComputeWAXPBY_ref.hpp"
+#include "blas.h"
+#include <cassert>
+#ifndef HPCG_NO_OPENMP
+#include <omp.h>
+#endif
 
-/*!
-  Routine to compute the update of a vector with the sum of two
-  scaled vectors where: w = alpha*x + beta*y
-
-  This routine calls the reference WAXPBY implementation by default, but
-  can be replaced by a custom, optimized routine suited for
-  the target system.
-
-  @param[in] n the number of vector elements (on this processor)
-  @param[in] alpha, beta the scalars applied to x and y respectively.
-  @param[in] x, y the input vectors
-  @param[out] w the output vector
-  @param[out] isOptimized should be set to false if this routine uses the reference implementation (is not optimized); otherwise leave it unchanged
-
-  @return returns 0 upon success and non-zero otherwise
-
-  @see ComputeWAXPBY_ref
-*/
 int ComputeWAXPBY(const local_int_t n, const double alpha, const Vector & x,
-    const double beta, const Vector & y, Vector & w, bool & isOptimized) {
-
-  // This line and the next two lines should be removed and your version of ComputeWAXPBY should be used.
-  isOptimized = false;
-  return ComputeWAXPBY_ref(n, alpha, x, beta, y, w);
+                  const double beta, const Vector & y, Vector & w,
+                  bool & isOptimized) {
+  (void)isOptimized;
+  assert(x.localLength >= n && y.localLength >= n && w.localLength >= n);
+  const local_int_t increment = 1;
+  dwaxpby_(&n, &alpha, x.values, &increment, &beta, y.values, &increment,
+            w.values, &increment);
+  return 0;
 }

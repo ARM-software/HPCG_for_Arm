@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright 2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
+// SPDX-License-Identifier: Apache-2.0
 
 //@HEADER
 // ***************************************************
@@ -17,6 +19,7 @@
 #include "SparseMatrix.hpp"
 #include "Vector.hpp"
 
-int ComputeSYMGS( const SparseMatrix  & A, const Vector & r, Vector & x);
+int ComputeSYMGS( const SparseMatrix  & A, const Vector & r, Vector & x,
+                  bool zero_start = false );
 
 #endif // COMPUTESYMGS_HPP
