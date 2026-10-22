@@ -1,6 +1,6 @@
 #HEADER
 #  -- High Performance Conjugate Gradient Benchmark (HPCG)
-#     HPCG - 1.1 - November 26, 2013
+#     HPCG - 3.1 - March 28, 2019
 
 #     Michael A. Heroux
 #     Scalable Algorithms Group, Computing Research Division
@@ -11,7 +11,7 @@
 #     University of Tennessee, Knoxville
 #     Innovative Computing Laboratory
 #
-#     (C) Copyright 2013 All Rights Reserved
+#     (C) Copyright 2013-2019 All Rights Reserved
 #
 #
 #  -- Copyright notice and Licensing terms:
@@ -118,7 +118,7 @@ HPCG_DEFS     = $(HPCG_OPTS) $(HPCG_INCLUDES) -DMPICH_IGNORE_CXX_SEEK
 # ----------------------------------------------------------------------
 #
 CXX          = mpiicpc
-CXXFLAGS     = $(HPCG_DEFS) -O3 -openmp
+CXXFLAGS     = $(HPCG_DEFS) -O3 -qopenmp
 #
 LINKER       = $(CXX)
 LINKFLAGS    = $(CXXFLAGS)

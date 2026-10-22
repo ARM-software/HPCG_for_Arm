@@ -1,23 +1,3 @@
-/*
- *
- *  SPDX-License-Identifier: Apache-2.0
- *
- *  Copyright (C) 2019, Arm Limited and contributors
- *
- *  Licensed under the Apache License, Version 2.0 (the "License");
- *  you may not use this file except in compliance with the License.
- *  You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- *  Unless required by applicable law or agreed to in writing, software
- *  distributed under the License is distributed on an "AS IS" BASIS,
- *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- *  See the License for the specific language governing permissions and
- *  limitations under the License.
- *
- */
-
 
 //@HEADER
 // ***************************************************
@@ -43,7 +23,6 @@
 #endif
 
 #include <vector>
-#include <unistd.h>
 #include "ReportResults.hpp"
 #include "OutputFile.hpp"
 #include "OptimizeProblem.hpp"
@@ -229,12 +208,8 @@ void ReportResults(const SparseMatrix & A, int numberOfMgLevels, int numberOfCgS
     double fnbytesPerEquation = fnbytes/fnrow;
 
     // Instantiate YAML document
-	char execConf[128];
-	char hostname[128];
-	gethostname(hostname, 64);
-	sprintf(execConf, "%s-%dranks-%dthreads", hostname, A.geom->size, A.geom->numThreads);
-	OutputFile doc(execConf, "HPCG-Benchmark_3.0");
-    doc.add("Release date", "November 11, 2015");
+    OutputFile doc("HPCG-Benchmark", "3.1");
+    doc.add("Release date", "March 28, 2019");
 
     doc.add("Machine Summary","");
     doc.get("Machine Summary")->add("Distributed Processes",A.geom->size);
@@ -394,9 +369,6 @@ void ReportResults(const SparseMatrix & A, int numberOfMgLevels, int numberOfCgS
 #endif
     doc.add("Final Summary","");
     bool isValidRun = (testcg_data.count_fail==0) && (testsymmetry_data.count_fail==0) && (testnorms_data.pass) && (!global_failure);
-#ifdef HPCG_USE_FUSED_SYMGS_SPMV
-	isValidRun = false;
-#endif
     if (isValidRun) {
       doc.get("Final Summary")->add("HPCG result is VALID with a GFLOP/s rating of", totalGflops);
       doc.get("Final Summary")->add("HPCG 2.4 rating for historical reasons is", totalGflops24);
@@ -428,11 +400,7 @@ void ReportResults(const SparseMatrix & A, int numberOfMgLevels, int numberOfCgS
         }
       }
     } else {
-#ifdef HPCG_USE_FUSED_SYMGS_SPMV
-      doc.get("Final Summary")->add("HPCG result is INVALID because SYMGS and SPMV were fused. GFLOP/s rating of", totalGflops);
-#else
       doc.get("Final Summary")->add("HPCG result is","INVALID.");
-#endif
       doc.get("Final Summary")->add("Please review the YAML file contents","You may NOT submit these results for consideration.");
     }
 
